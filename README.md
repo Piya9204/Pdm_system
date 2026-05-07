@@ -1,177 +1,109 @@
 # Predictive Maintenance System
 
-A complete web-based application that predicts when manufacturing machines will fail BEFORE they actually break down. The system analyzes sensor data (temperature, vibration, pressure, RPM) using machine learning and alerts maintenance engineers to potential failures.
+A full-stack web application for manufacturing industries that predicts machine failure before breakdown.  
+It combines ML-based risk prediction, explainable AI, alerts, and cost analysis in one operational dashboard.
 
-## Features
+## Core Modules
 
-- **User Authentication** - JWT-based auth with role-based access (Admin, Engineer, Operator)
-- **Dashboard** - Real-time KPIs, machine health status, sensor trends, and alert feed
-- **Data Management** - Upload CSV/Excel datasets, preview, and preprocess for training
-- **Model Training** - Train Random Forest, SVM, and LSTM models with performance comparison
-- **Predictions** - Make failure predictions with probability and time-to-failure estimates
-- **Explainable AI** - SHAP and LIME explanations for model predictions
-- **Alerts** - Automatic alert generation and acknowledgment workflow
-- **Cost Analysis** - Compare reactive vs predictive maintenance costs with ROI
+- Dashboard with live machine health, alerts, and trends
+- Dataset upload + preprocessing for model-ready training input
+- Random Forest model training and activation
+- Single and batch predictions with maintenance guidance
+- Explainability using SHAP and LIME
+- Alert tracking and acknowledgement workflow
+- Cost-benefit analysis (reactive vs predictive maintenance)
 
 ## Tech Stack
 
-### Backend
-- Python 3.10+
-- Flask 2.x with Flask-JWT-Extended
-- SQLAlchemy with SQLite
-- Scikit-learn, TensorFlow/Keras
-- SHAP, LIME for explainability
+- **Frontend:** React + Vite, Tailwind CSS, Recharts
+- **Backend:** Flask, SQLAlchemy, JWT Authentication
+- **ML/XAI:** Scikit-learn, SHAP, LIME
+- **Database:** SQLite
 
-### Frontend
-- React 18 with Vite
-- Tailwind CSS
-- Recharts for visualization
-- React Router for navigation
-- Axios for API calls
-
-## Project Structure
-
-```
-├── backend/
-│   ├── api/                 # Flask API endpoints
-│   │   ├── auth.py          # Authentication endpoints
-│   │   ├── machines.py      # Machine management
-│   │   ├── predictions.py   # Prediction endpoints
-│   │   ├── datasets.py      # Data management
-│   │   ├── training.py      # Model training
-│   │   ├── alerts.py        # Alert management
-│   │   ├── dashboard.py     # Dashboard statistics
-│   │   └── explain.py       # XAI endpoints
-│   ├── ml_engine/           # Machine learning modules
-│   │   ├── preprocessor.py  # Data preprocessing
-│   │   ├── models.py        # ML model training
-│   │   └── explainer.py     # SHAP/LIME explanations
-│   ├── database/
-│   │   └── models.py        # SQLAlchemy models
-│   ├── data/
-│   │   ├── uploaded/        # Uploaded datasets
-│   │   ├── processed/       # Preprocessed data
-│   │   └── sample/          # Sample data generator
-│   ├── models/              # Saved ML models
-│   ├── app.py               # Flask application
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/      # Reusable UI components
-│   │   ├── pages/           # Page components
-│   │   ├── services/        # API service layer
-│   │   ├── context/         # React context providers
-│   │   └── App.jsx          # Main app with routing
-│   └── package.json
-│
-└── notebooks/               # Jupyter notebooks for experimentation
-```
-
-## Getting Started
-
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- npm or yarn
-
-### Backend Setup
+## Quick Start
 
 ```bash
+# Backend
 cd backend
-
-# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
+venv\Scripts\activate
 pip install -r requirements.txt
-
-# Generate sample data
-python data/sample/generate_sample_data.py
-
-# Run the Flask server
 python app.py
 ```
 
-The API will be available at `http://localhost:5000`
-
-### Frontend Setup
-
 ```bash
+# Frontend
 cd frontend
-
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
 ```
 
-The frontend will be available at `http://localhost:5173`
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:5000`
+- Default login: `admin / admin123`
 
-## Default Login
+## Output Preview
 
-- **Username:** admin
-- **Password:** admin123
+### 1) Landing Page
+The landing page introduces the project objective and quickly directs users to login or registration.  
+It presents a clean, industrial-themed UI focused on predictive maintenance in manufacturing.
 
-## API Documentation
+![Landing Page](docs/images/output/screen-01.png)
 
-Visit `http://localhost:5000/api/docs` for the full API documentation.
+### 2) Introduction Section
+This section explains what predictive maintenance is and how data mining supports early fault detection.  
+It gives project context for evaluators before they enter the secured dashboard area.
 
-### Key Endpoints
+![Introduction](docs/images/output/screen-02.png)
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/auth/login` | POST | User authentication |
-| `/api/predict` | POST | Make failure prediction |
-| `/api/upload-dataset` | POST | Upload training data |
-| `/api/models/train` | POST | Train ML model |
-| `/api/dashboard/stats` | GET | Dashboard KPIs |
-| `/api/explain/shap` | POST | Get SHAP explanation |
+### 3) Dashboard Command Center
+The dashboard shows key KPIs such as total machines, high-risk alerts, active model accuracy, and estimated savings.  
+Action buttons allow rapid workflow: upload data, train model, run prediction, and refresh metrics.
 
-## Workflow
+![Dashboard Overview](docs/images/output/screen-03.png)
 
-1. **Upload Dataset** - Upload CSV with sensor data (vibration, temperature, pressure, rpm, failure_label)
-2. **Preprocess** - Clean data, handle missing values, engineer features
-3. **Train Models** - Train RF, SVM, or LSTM models
-4. **Activate Model** - Set the best model as active
-5. **Make Predictions** - Enter sensor readings to get failure predictions
-6. **View Explanations** - Understand why predictions were made
+### 4) Machine Grid and Alert Stream
+Machine cards display current sensor readings and health status, while alert feed highlights urgent equipment.  
+This enables fast operational monitoring and prioritization of maintenance tasks.
 
-## Sample Data Format
+![Machine Grid and Alerts](docs/images/output/screen-04.png)
 
-```csv
-timestamp,machine_id,vibration,temperature,pressure,rpm,failure_label
-2024-01-15 10:30,A-01,0.45,68.5,52.3,1450,0
-2024-01-15 10:35,A-01,0.52,71.2,53.1,1460,0
-2024-01-15 10:40,A-01,0.89,82.4,58.7,1520,1
-```
+### 5) Predictions Module
+Users select a machine, enter sensor inputs, and run instant failure-risk prediction.  
+The right panel links prediction context with service schedule and machine metadata.
 
-## ML Models
+![Prediction Input](docs/images/output/screen-06.png)
 
-### Random Forest
-- Ensemble learning with decision trees
-- Best for feature importance analysis
-- Fast training and prediction
+### 6) Historical Maintenance + Next Service
+The system integrates uploaded maintenance logs to show service history and recommended next service date.  
+It bridges model output with practical maintenance planning for engineering teams.
 
-### Support Vector Machine (SVM)
-- Classification with hyperplane separation
-- Good for smaller datasets
-- Probability estimates available
+![Maintenance Timeline](docs/images/output/screen-09.png)
 
-### LSTM Neural Network
-- Deep learning for time-series patterns
-- Captures temporal dependencies
-- Requires more training data
+### 7) Explainable AI
+SHAP and LIME outputs show why a prediction was made by ranking sensor feature contributions.  
+This helps engineers trust model decisions and validate risk drivers.
 
-## Explainable AI
+![Explainability](docs/images/output/screen-13.png)
 
-The system uses two XAI techniques:
+### 8) Alerts Management
+The alerts screen centralizes severity-wise incidents and supports acknowledgement flow.  
+It improves response tracking for critical and unacknowledged machine events.
 
-- **SHAP (SHapley Additive exPlanations)** - Shows feature contributions to predictions
-- **LIME (Local Interpretable Model-agnostic Explanations)** - Provides local explanations
+![Alerts Page](docs/images/output/screen-15.png)
 
-## License
+### 9) Cost-Benefit Summary
+This module compares reactive and predictive maintenance with ROI, savings, and downtime reduction.  
+It translates technical predictions into business impact for decision makers.
 
-This project is for educational purposes (B.E. Final Year Project).
+![Cost Analysis Summary](docs/images/output/screen-17.png)
+
+### 10) Cost Charts
+Bar and pie charts visualize comparative spend and savings percentage with clear assumptions.  
+These visuals are presentation-ready for project reviews and final demonstrations.
+
+![Cost Charts](docs/images/output/screen-18.png)
+
+## Repository
+
+GitHub: [Piya9204/Pdm_system](https://github.com/Piya9204/Pdm_system)
